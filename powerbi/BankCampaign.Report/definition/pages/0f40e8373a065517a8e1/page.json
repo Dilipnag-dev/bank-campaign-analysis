@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "0f40e8373a065517a8e1",
+  "displayName": "Who says yes",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

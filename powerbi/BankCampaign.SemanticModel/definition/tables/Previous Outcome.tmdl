@@ -1,0 +1,44 @@
+table 'Previous Outcome'
+	lineageTag: 7ea74df3-cc87-5758-b507-27384990ef8c
+
+	column 'Previous Outcome Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: d230c9ce-bfd9-5090-bed5-4a7d66427832
+		summarizeBy: none
+		sourceColumn: previous_outcome_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Previous Outcome'
+		dataType: string
+		lineageTag: f74b00ef-8dc6-5f6c-addc-29e06596675a
+		summarizeBy: none
+		sourceColumn: previous_outcome
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ced08eef-2b01-506c-8310-c60cb3ebd848
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Previous Outcome' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, DatabaseName),
+				    Data = Source{[Schema="rpt",Item="dim_previous_outcome"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

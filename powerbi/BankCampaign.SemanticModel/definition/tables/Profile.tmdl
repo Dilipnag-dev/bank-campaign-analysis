@@ -1,0 +1,92 @@
+table Profile
+	lineageTag: 9e9fa73d-5859-5e51-9b11-2773b81be323
+
+	column 'Profile Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 03f81cda-7016-516a-862a-46313dc11cbf
+		summarizeBy: none
+		sourceColumn: profile_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Age Band'
+		dataType: string
+		lineageTag: ff0ac5a3-3bb4-59be-808c-62c10a15bac3
+		summarizeBy: none
+		sourceColumn: age_band
+		sortByColumn: 'Age Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Age Band Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 58e9b4d4-66c1-54ee-af5f-654e4d8657d7
+		summarizeBy: none
+		sourceColumn: age_band_order
+
+		annotation SummarizationSetBy = User
+
+	column Job
+		dataType: string
+		lineageTag: bfb63467-f16f-54ca-9ccc-e0b037df4922
+		summarizeBy: none
+		sourceColumn: job
+
+		annotation SummarizationSetBy = User
+
+	column 'Marital Status'
+		dataType: string
+		lineageTag: 3726257d-fcc0-55f2-ad77-b54bd27398ae
+		summarizeBy: none
+		sourceColumn: marital
+
+		annotation SummarizationSetBy = User
+
+	column Education
+		dataType: string
+		lineageTag: f420ab24-cac1-5d5b-bd97-7e9965fc89d9
+		summarizeBy: none
+		sourceColumn: education
+
+		annotation SummarizationSetBy = User
+
+	column 'Credit Default'
+		dataType: string
+		lineageTag: 04460f96-4b75-5279-91dd-6088e9bbda35
+		summarizeBy: none
+		sourceColumn: credit_default
+
+		annotation SummarizationSetBy = User
+
+	column 'Housing Loan'
+		dataType: string
+		lineageTag: fbba13bd-8aba-5fbf-819f-e0ea6fc5408e
+		summarizeBy: none
+		sourceColumn: housing_loan
+
+		annotation SummarizationSetBy = User
+
+	column 'Personal Loan'
+		dataType: string
+		lineageTag: f8611b0f-3393-5597-a044-fcaa9a2b4628
+		summarizeBy: none
+		sourceColumn: personal_loan
+
+		annotation SummarizationSetBy = User
+
+	partition Profile = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, DatabaseName),
+				    Data = Source{[Schema="rpt",Item="dim_customer_profile"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

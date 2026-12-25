@@ -1,0 +1,10 @@
+expression ServerName = "DEEPU\SQLEXPRESS" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b7897b41-87a9-5aff-a5e7-12da074e2892
+
+	annotation PBI_ResultType = Text
+
+expression DatabaseName = "BankCampaign" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 64f3a103-e5d8-53cb-975a-931782f1040f
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 797.29272495889609,
+            "y": 276.44491200664424
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "b1299cbf-c258-5728-90ef-d380357d07a8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1081.2927249588961,
+            "y": 326.44491200664424
+          },
+          "nodeIndex": "Call Limit",
+          "nodeLineageTag": "fa527ac3-33cd-5496-b8d9-67524bb1db91",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 505.24444296152865
+          },
+          "nodeIndex": "Channel",
+          "nodeLineageTag": "a21e624a-49ba-54cf-913a-124a47ae523c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 276.49022157795582,
+            "y": 153.19324396884775
+          },
+          "nodeIndex": "Contact",
+          "nodeLineageTag": "1380e331-12ed-5ad4-88f8-426ce83a18d3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 563.2927249588962,
+            "y": 181.43728101701277
+          },
+          "nodeIndex": "Month",
+          "nodeLineageTag": "52cc0ca1-45f7-5770-863f-1f0b3a5ac337",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 267.09163617441351,
+            "y": -50
+          },
+          "nodeIndex": "Previous Outcome",
+          "nodeLineageTag": "7ea74df3-cc87-5758-b507-27384990ef8c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 387.25860854402868,
+            "y": 506.88982401328838
+          },
+          "nodeIndex": "Profile",
+          "nodeLineageTag": "9e9fa73d-5859-5e51-9b11-2773b81be323",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

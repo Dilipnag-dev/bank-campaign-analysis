@@ -1,0 +1,33 @@
+table Channel
+	lineageTag: a21e624a-49ba-54cf-913a-124a47ae523c
+
+	column 'Channel Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 2bf514d4-abb4-53f5-a5df-ed33b5f1749d
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = User
+
+	column Channel
+		dataType: string
+		lineageTag: 09215c92-4515-5d88-96dc-f7181411b91a
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = User
+
+	partition Channel = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, DatabaseName),
+				    Data = Source{[Schema="rpt",Item="dim_channel"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

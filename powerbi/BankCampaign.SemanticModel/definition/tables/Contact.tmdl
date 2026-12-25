@@ -1,0 +1,134 @@
+table Contact
+	lineageTag: 1380e331-12ed-5ad4-88f8-426ce83a18d3
+
+	column 'Contact ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 321127d1-e629-57c1-9993-5e7b769868c7
+		summarizeBy: none
+		sourceColumn: contact_id
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 4ffa7bf2-da2c-5224-8c3f-9043110a677a
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Profile Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9769aad1-6841-58f8-a23d-4930f6e9e523
+		summarizeBy: none
+		sourceColumn: profile_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Channel Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 81d41989-4cf0-5454-859f-947be54fbfb6
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Previous Outcome Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b87a1a71-6127-5c3b-aa63-f5d410a4b12f
+		summarizeBy: none
+		sourceColumn: previous_outcome_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Day of Week'
+		dataType: string
+		lineageTag: ce9309f0-3367-53a1-a0ff-ba69e7939201
+		summarizeBy: none
+		sourceColumn: day_of_week
+		sortByColumn: 'Day Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Day Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 65a5123b-f5e9-57e9-91b5-4f2db2c7e81f
+		summarizeBy: none
+		sourceColumn: day_order
+
+		annotation SummarizationSetBy = User
+
+	column Age
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 29e99b82-48f6-5951-9cbf-8eaf22fe993a
+		summarizeBy: none
+		sourceColumn: age
+
+		annotation SummarizationSetBy = User
+
+	column 'Calls This Campaign'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4da55a67-34d4-59ec-8676-ea654cc06fa5
+		summarizeBy: none
+		sourceColumn: calls_this_campaign
+
+		annotation SummarizationSetBy = User
+
+	column 'Calls Band'
+		dataType: string
+		lineageTag: 36ce6ad7-3fbf-5886-9c45-4cdd695c50c4
+		summarizeBy: none
+		sourceColumn: calls_band
+		sortByColumn: 'Calls Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Calls Band Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d6841f1-5af8-579e-817b-bfe79f226e75
+		summarizeBy: none
+		sourceColumn: calls_band_order
+
+		annotation SummarizationSetBy = User
+
+	column Subscribed
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 60d1a6a9-de8c-5932-86d2-7ebea72e7d55
+		summarizeBy: none
+		sourceColumn: subscribed
+
+		annotation SummarizationSetBy = User
+
+	partition Contact = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, DatabaseName),
+				    Data = Source{[Schema="rpt",Item="fact_contact"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BankCampaign"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5a7d9764-7611-5460-93c3-a74fdb56b4f2"
+  }
+}

@@ -1,0 +1,16 @@
+relationship fe07bfd2-97db-596b-a3ad-f66afcab02b6
+	fromColumn: Contact.'Month Start'
+	toColumn: Month.Month
+
+relationship 30f8e927-1d01-5319-9e08-865fd270f711
+	fromColumn: Contact.'Profile Key'
+	toColumn: Profile.'Profile Key'
+
+relationship a7ac7fe8-c1be-55d2-8f14-09b7fe08629d
+	fromColumn: Contact.'Channel Key'
+	toColumn: Channel.'Channel Key'
+
+relationship f975d7e8-f0b8-5503-809a-3144ff9a3dc4
+	fromColumn: Contact.'Previous Outcome Key'
+	toColumn: 'Previous Outcome'.'Previous Outcome Key'
+

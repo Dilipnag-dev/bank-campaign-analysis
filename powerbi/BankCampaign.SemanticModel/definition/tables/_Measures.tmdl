@@ -1,0 +1,142 @@
+table _Measures
+	lineageTag: b1299cbf-c258-5728-90ef-d380357d07a8
+
+	/// Customers contacted in a campaign
+	measure 'Customers Contacted' = COUNTROWS ( Contact )
+		formatString: #,##0
+		displayFolder: 1 Core
+		lineageTag: a36a778c-fca5-522a-899d-f8f51307f33a
+
+	/// Customers who opened a term deposit
+	measure Sign-ups = SUM ( Contact[Subscribed] )
+		formatString: #,##0
+		displayFolder: 1 Core
+		lineageTag: b3b761c4-3670-5f7b-a4b8-f2e11b205685
+
+	/// Share of contacted customers who signed up
+	measure 'Success Rate' = DIVIDE ( [Sign-ups], [Customers Contacted] )
+		formatString: 0.0%
+		displayFolder: 1 Core
+		lineageTag: c5255afb-5c79-52b0-a62c-0342b5711eef
+
+	/// Total calls, counting every repeat call
+	measure 'Calls Made' = SUM ( Contact[Calls This Campaign] )
+		formatString: #,##0
+		displayFolder: 1 Core
+		lineageTag: 01db74c1-68a6-5ae9-8483-53411cccd3be
+
+	/// Efficiency of the calling effort
+	measure 'Sign-ups per 100 Calls' = DIVIDE ( [Sign-ups], [Calls Made] ) * 100
+		formatString: 0.0
+		displayFolder: 1 Core
+		lineageTag: 7b83f5cc-a0f6-5a6b-a768-03d42432a87a
+
+	/// Average calls made to each customer
+	measure 'Avg Calls per Customer' = DIVIDE ( [Calls Made], [Customers Contacted] )
+		formatString: 0.0
+		displayFolder: 1 Core
+		lineageTag: 78b4d8e6-e7e9-5dc4-80de-c026623a470b
+
+	/// Customers who were called more than 3 times
+	measure 'Customers Over 3 Calls %' = DIVIDE ( CALCULATE ( [Customers Contacted], Contact[Calls This Campaign] > 3 ), [Customers Contacted] )
+		formatString: 0.0%
+		displayFolder: 2 Call strategy
+		lineageTag: 10251d72-a931-5d5d-9de8-003165a47823
+
+	/// Share of sign-ups that would still happen if calling stopped at the limit
+	measure 'Sign-ups Kept %' =
+			VAR CallLimit = SELECTEDVALUE ( 'Call Limit'[Call Limit] )
+			RETURN DIVIDE ( CALCULATE ( [Sign-ups], Contact[Calls This Campaign] <= CallLimit ), [Sign-ups] )
+		formatString: 0.0%
+		displayFolder: 2 Call strategy
+		lineageTag: 9ca66e09-fb57-5f8e-bdd1-9eb8fd928c61
+
+	/// Share of calls that would not be made with the limit
+	measure 'Calls Saved %' =
+			VAR CallLimit = SELECTEDVALUE ( 'Call Limit'[Call Limit] )
+			RETURN DIVIDE ( SUMX ( Contact, MAX ( Contact[Calls This Campaign] - CallLimit, 0 ) ), [Calls Made] )
+		formatString: 0.0%
+		displayFolder: 2 Call strategy
+		lineageTag: 19c8a018-fc35-5eef-ac1e-e34bd5412e5b
+
+	/// Success rate among customers who said yes to an earlier campaign
+	measure 'Past Responder Success' = CALCULATE ( [Success Rate], 'Previous Outcome'[Previous Outcome] = "Said yes before" )
+		formatString: 0.0%
+		displayFolder: 3 Segments
+		lineageTag: ba4fb917-0f15-5caf-b522-1fa852bdcc81
+
+	/// Success rate among customers never contacted before
+	measure 'New Customer Success' = CALCULATE ( [Success Rate], 'Previous Outcome'[Previous Outcome] = "New customer" )
+		formatString: 0.0%
+		displayFolder: 3 Segments
+		lineageTag: 0628db97-a7f5-545a-b2cf-3152007c78ef
+
+	/// Each age band as a share of all contacts
+	measure 'Share of Contacts' = DIVIDE ( [Customers Contacted], CALCULATE ( [Customers Contacted], ALLSELECTED ( Profile[Age Band], Profile[Age Band Order] ) ) )
+		formatString: 0.0%
+		displayFolder: 3 Segments
+		lineageTag: 7c2723cc-8d87-5e81-a2c9-066a3c1495a9
+
+	/// Average 3-month Euribor interest rate (%), economic context
+	measure 'Avg Euribor 3M' = AVERAGE ( Month[Euribor 3M] )
+		formatString: 0.00
+		displayFolder: 3 Segments
+		lineageTag: c9eeca45-e20a-5614-9cab-c96ade3cbc86
+
+	/// Chart title that updates with the slicers
+	measure 'Title Calls' = "Success falls from " & FORMAT ( CALCULATE ( [Success Rate], Contact[Calls Band] = "1" ), "0%" ) & " on the first call to " & FORMAT ( CALCULATE ( [Success Rate], Contact[Calls Band] = "10+" ), "0%" ) & " after 10+ calls"
+		displayFolder: 4 Titles
+		lineageTag: a650a539-95ae-5e4f-84b6-6435c69738fa
+
+	/// Chart title that updates with the slicers
+	measure 'Title Call Limit' =
+			VAR Kept = CALCULATE ( [Sign-ups Kept %], 'Call Limit'[Call Limit] = 3 )
+			VAR Saved = CALCULATE ( [Calls Saved %], 'Call Limit'[Call Limit] = 3 )
+			RETURN "Stopping at 3 calls keeps " & FORMAT ( Kept, "0%" ) & " of sign-ups and saves " & FORMAT ( Saved, "0%" ) & " of calls"
+		displayFolder: 4 Titles
+		lineageTag: f1b38619-f69a-50ff-aed9-0d640c65ffb5
+
+	/// Chart title that updates with the slicers
+	measure 'Title Previous' = "Customers who said yes before: " & FORMAT ( [Past Responder Success], "0%" ) & " say yes again, vs " & FORMAT ( [New Customer Success], "0%" ) & " of new customers"
+		displayFolder: 4 Titles
+		lineageTag: baabd67a-fe05-5eb7-b1ed-c2d9297fb1e7
+
+	/// Chart title that updates with the slicers
+	measure 'Title Channel' = "Mobile calls succeed " & FORMAT ( CALCULATE ( [Success Rate], Channel[Channel] = "Mobile" ), "0%" ) & " of the time, landlines " & FORMAT ( CALCULATE ( [Success Rate], Channel[Channel] = "Landline" ), "0%" )
+		displayFolder: 4 Titles
+		lineageTag: 743250f3-7199-578a-9049-1cd654a36893
+
+	/// Chart title that updates with the slicers
+	measure 'Title Age' = "Ages 65+ say yes " & FORMAT ( CALCULATE ( [Success Rate], Profile[Age Band] = "65+" ), "0%" ) & ", ages 30-49 only " & FORMAT ( CALCULATE ( [Success Rate], Profile[Age Band] IN { "30-34", "35-39", "40-44", "45-49" } ), "0%" )
+		displayFolder: 4 Titles
+		lineageTag: d362655e-a876-5744-87b3-3a61f4835437
+
+	/// Chart title that updates with the slicers
+	measure 'Title Contacts by Age' = "...yet ages 30-49 received " & FORMAT ( DIVIDE ( CALCULATE ( [Customers Contacted], Profile[Age Band] IN { "30-34", "35-39", "40-44", "45-49" } ), CALCULATE ( [Customers Contacted], ALL ( Profile[Age Band], Profile[Age Band Order] ) ) ), "0%" ) & " of all calls"
+		displayFolder: 4 Titles
+		lineageTag: d9a3ea00-b82a-5dae-a753-3c2311fb1c9b
+
+	/// Chart title that updates with the slicers
+	measure 'Title Success by Year' = "Success rate rose from " & FORMAT ( CALCULATE ( [Success Rate], Month[Year] = 2008 ), "0%" ) & " in 2008 to " & FORMAT ( CALCULATE ( [Success Rate], Month[Year] = 2010 ), "0%" ) & " in 2010"
+		displayFolder: 4 Titles
+		lineageTag: 38ac5743-619f-5a87-a491-a8cf5a2379a1
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 45d83afa-0a5f-5367-be86-ead82c3d4d6f
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

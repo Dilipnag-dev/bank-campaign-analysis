@@ -1,0 +1,92 @@
+table Month
+	lineageTag: 52cc0ca1-45f7-5770-863f-1f0b3a5ac337
+
+	column Month
+		dataType: dateTime
+		isKey
+		formatString: mmm yyyy
+		lineageTag: a43b55e0-fa45-58c2-8441-cd5a4f25e59c
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: a2fb05a5-be08-51cb-b471-98a257d1640f
+		summarizeBy: none
+		sourceColumn: year_no
+
+		annotation SummarizationSetBy = User
+
+	column 'Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 07cb76c0-9c57-52ff-b7e0-10d5352c828e
+		summarizeBy: none
+		sourceColumn: month_no
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: cd834ae9-88ee-5955-bf4f-5128cd75dbb5
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Label'
+		dataType: string
+		lineageTag: 48d4d386-a284-5817-97b9-83485a4490c8
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column 'Euribor 3M'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: b15934d7-c1a0-5e72-8dc5-b748c307c678
+		summarizeBy: none
+		sourceColumn: euribor3m
+
+		annotation SummarizationSetBy = User
+
+	column 'Employment Variation Rate'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 6acd6683-fa5b-57bb-9f47-ab743e10b3f8
+		summarizeBy: none
+		sourceColumn: emp_var_rate
+
+		annotation SummarizationSetBy = User
+
+	column 'Consumer Confidence'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 16427a76-34de-524c-b748-ca4c8405c2a0
+		summarizeBy: none
+		sourceColumn: cons_conf_idx
+
+		annotation SummarizationSetBy = User
+
+	partition Month = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(ServerName, DatabaseName),
+				    Data = Source{[Schema="rpt",Item="dim_month"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,6 @@
+data/processed/*.csv
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+**/.pbi/

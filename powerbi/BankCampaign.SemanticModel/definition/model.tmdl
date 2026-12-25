@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["ServerName","DatabaseName","Month","Profile","Channel","Previous Outcome","Contact","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Measures
+ref table Month
+ref table Profile
+ref table Channel
+ref table 'Previous Outcome'
+ref table Contact
+ref table 'Call Limit'
+

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "1383bd1b9c0855aa9079",
+  "displayName": "Campaign over time",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

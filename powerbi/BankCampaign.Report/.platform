@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BankCampaign"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b4c26e53-b698-538c-98d6-4595012650ee"
+  }
+}
